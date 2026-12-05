@@ -54,8 +54,13 @@
           <label>Naam van het lid<input id="memberName" maxlength="80" placeholder="Wie moet het geld terugkrijgen?"></label>
           <label class="choice"><input type="checkbox" id="reimbursed"> Is al terugbetaald</label>
         </div>
-        <label>Bonnetje (foto of bestand)<input id="receipt" type="file" accept="image/*,application/pdf"></label>
-        <p class="hint">Tip: op Android kun je hier direct een foto maken. Bonnetjes blijven op dit apparaat opgeslagen.</p>
+        <label>Bonnetje direct fotograferen
+          <input id="receiptCamera" type="file" accept="image/*" capture="environment">
+        </label>
+        <label>Of kies een bestaande foto / PDF
+          <input id="receipt" type="file" accept="image/*,application/pdf">
+        </label>
+        <p class="hint">Op je telefoon kun je hierboven direct de camera openen. De foto of het bestand wordt bij de uitgave opgeslagen.</p>
         <label>Notitie (optioneel)<textarea id="notes" rows="2" placeholder="Extra informatie..."></textarea></label>
         <button class="primary-btn full" type="submit">Uitgave opslaan</button>
         <p id="formMessage" class="message" role="status"></p>

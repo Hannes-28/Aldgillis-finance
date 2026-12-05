@@ -49,8 +49,9 @@ document.querySelectorAll('input[name="payer"]').forEach(r=>r.addEventListener("
 $("date").value=today();
 $("expenseForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const file=$("receipt").files[0];let receiptKey=null;
-  if(file){if(file.size>5*1024*1024){$("formMessage").textContent="Dit bestand is groter dan 5 MB. Kies een kleiner bestand.";return}receiptKey="r_"+Date.now();try{state.receipts[receiptKey]={name:file.name,type:file.type,data:await fileToDataURL(file)}}catch(err){$("formMessage").textContent="Bonnetje kon niet worden opgeslagen.";return}}
+  // Gebruik de gemaakte camerafoto als die is gekozen; anders het geselecteerde bestand.
+  const file=$("receiptCamera").files[0] || $("receipt").files[0];let receiptKey=null;
+  if(file){if(file.size>5*1024*1024){$("formMessage").textContent="Dit bestand is groter dan 5 MB. Kies een kleinere foto of een kleiner bestand.";return}receiptKey="r_"+Date.now();try{state.receipts[receiptKey]={name:file.name||"bonnetje-foto",type:file.type,data:await fileToDataURL(file)}}catch(err){$("formMessage").textContent="Bonnetje kon niet worden opgeslagen.";return}}
   const payer=document.querySelector('input[name="payer"]:checked').value;
   const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),description:$("description").value.trim(),amount:Math.round(Number($("amount").value)*100)/100,date:$("date").value,category:$("category").value,payer,member:payer==="member"?$("memberName").value.trim():"",reimbursed:payer==="bank"||$("reimbursed").checked,receiptKey,notes:$("notes").value.trim()};
   state.expenses.push(item);save();e.target.reset();$("date").value=today();$("memberFields").classList.remove("hidden");$("formMessage").textContent="Uitgave opgeslagen.";render();go("transactions");
